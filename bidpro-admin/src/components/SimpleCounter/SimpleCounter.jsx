@@ -18,7 +18,7 @@ const Subtract = () => {
       <button className="btn btn-primary" onClick={Add}>+</button>
    </div>
       <div className="col-1">
-      <button className="btn btn-primary" onClick={Subtract}>-</button>
+      <button className="btn btn-primary" onClick={Subtract}>-</button> 
    </div>
 </div>
     </>

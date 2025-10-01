@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import HelloNameSelection from "../../../components/HelloNameInputOutput/HelloNameSelection";
+import HelloNameSelection from "../../../components/HelloNameSelection";
 
 
 export const FABidTypes = () => {

@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import HelloNameSavingData from "../../../components/HelloNameInputOutput/HelloNameSavingData";
+import HelloNameSavingData from "../../../components/HelloNameSavingData";
 
 
 export const ASBidTypes = () => {

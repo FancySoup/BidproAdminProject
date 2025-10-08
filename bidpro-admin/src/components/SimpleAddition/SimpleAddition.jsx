@@ -11,7 +11,7 @@ const Calculate = () => {
 
 const Clear = () => {
    setFirst("")
-   setSecond("")
+   setSecond("") // Just used different varieables in the use state
    setCalculation("?")
 }
 

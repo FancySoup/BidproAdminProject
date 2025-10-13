@@ -60,7 +60,7 @@ export const CurrencyCounter = () => {
                     name="currency"
                     className="form-select border-dark-subtle"
                     value={conversion}
-                    onChange={(e) => setConversion(Number(e.target.value))} 
+                    onChange={(e) => setConversion(Number(e.target.value))}  
                   >
                     <option value={0.85}>Euro</option>
                     <option value={147.9}>Yen</option>

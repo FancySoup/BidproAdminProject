@@ -51,7 +51,7 @@ export const CurrencyCounter = () => {
                     id="first"
                     placeholder="Us Dollar"
                     value={usDollar}
-                    onChange={handleUsDollar}
+                    onChange={handleUsDollar} 
                   />
                 </div>
                 <div className="col-5">

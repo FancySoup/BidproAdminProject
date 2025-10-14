@@ -1,6 +1,7 @@
 import React, {use, useState} from "react";
 import { Link } from "react-router-dom";
-import ContactInput from "../../../components/ContactInput";
+//import ContactInput from "../../../components/ContactInput";
+import ContactValidationInput from "../../../components/ContactValidationInput";
 import ContactOutput from "../../../components/ContactOutput";
 
 export const Forms = () => {
@@ -14,7 +15,7 @@ export const Forms = () => {
 
     return <div className="container">
     <h1>example</h1>
-    <ContactInput addContact={addContact}/>
+    <ContactValidationInput addContact={addContact}/>
     <ContactOutput contact={contactToDisplay}/>
 
     <Link to="/">Home</Link>

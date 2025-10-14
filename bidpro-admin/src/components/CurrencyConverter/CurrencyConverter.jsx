@@ -13,11 +13,11 @@ export const CurrencyCounter = () => {
     const usdValue = Number(usDollar).toFixed(2); // safely format to 2 decimals
     const converted = (Number(usDollar) * Number(conversion)).toFixed(2);
     let symbol = "";
-    if (conversion == 0.85) {
+    if (conversion === 0.85) {
       symbol = "€";
-    } else if (conversion == 147.9) {
+    } else if (conversion === 147.9) {
       symbol = "¥";
-    } else if (conversion == 0.74) {
+    } else if (conversion === 0.74) {
       symbol = "£";
     }
     if (usDollar <= 0 || usDollar === "") {

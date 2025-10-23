@@ -1,3 +1,5 @@
+import Header from "./components/Header";
+
 import HomePage from "./pages/home/index";
 import AABidTypes from "./pages/american-airlines/bidtypes";
 import AAPilots from "./pages/american-airlines/pilots";
@@ -8,13 +10,14 @@ import FAPilots from "./pages/frontier-airlines/pilots";
 import UPBidTypes from "./pages/ups/bidtypes";
 
 import Forms from "./pages/examples/forms";
-
+import Footer from "./components/Footer";
 
 import {Routes, Route} from "react-router-dom";
 
 function App() {
   return (
   <>
+  <Header />
   <Routes>
     <Route path="/" element={<HomePage />} />
     <Route path="/american-airlines/bidtypes" element={<AABidTypes />} />
@@ -28,6 +31,7 @@ function App() {
 
 
   </Routes>
+  <Footer />
   
   </>)
 

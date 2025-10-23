@@ -1,3 +1,6 @@
+import '../node_modules/bootstrap/dist/css/bootstrap.min.css';
+
+
 /** @type { import('@storybook/react-webpack5').Preview } */
 const preview = {
   parameters: {

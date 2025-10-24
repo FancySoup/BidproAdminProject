@@ -1,18 +1,23 @@
 import React from "react";
+import PropTypes from "prop-types";
 
-export const Version = () => {
+/** 
+* View component that displays the version of the application 
+*/
+
+
+
+export const Version = ({current}) => {
   return (
     <>
-      <div className="row">
-        <div className="col-12 pb-2 text-center">
-          <h1 className="fs-1">1.0.0</h1>
+        <div className="col-6 col-lg-4 text-center">
+          <h1 className="display-3">{current}</h1>
+          <p className="text-muted">Version</p>
         </div>
-      </div>
-      <div className="row">
-        <div className="col-12 text-center">
-          <p>Version</p>
-        </div>
-      </div>
     </>
   );
 };
+
+Version.propTypes = {
+  current: PropTypes.string,
+}

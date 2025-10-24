@@ -1,5 +1,4 @@
 import Header from "./components/Header";
-
 import HomePage from "./pages/home/index";
 import AABidTypes from "./pages/american-airlines/bidtypes";
 import AAPilots from "./pages/american-airlines/pilots";

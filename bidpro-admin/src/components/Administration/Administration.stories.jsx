@@ -6,6 +6,9 @@ export default {
     component: Administration
 }
 
-const Template = () => <Administration/>
+const Template = (args) => <Administration {...args}/>
 
-export const Default = Template.bind({});
+export const ExampleWithName = Template.bind({});
+ExampleWithName.args = {
+    name: "Tom Jones",
+}

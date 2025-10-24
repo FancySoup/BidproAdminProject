@@ -1,19 +1,21 @@
-import React from "react";
-import Administration from "../Administration";
-import Version from "../Version";
+import React, { version } from "react";
 
+import PropTypes from "prop-types";
 
-export const Jumbotron = () => {
+export const Jumbotron = ({administration, version}) => {
   return (
-    <div className="container-fluid bg-secondary">
-      <div className="row m-2 mt-0">
-        <div className="col-4 ">
-          <Administration />
-        </div>
-        <div className="col-6 mt-3">
-          <Version />
-        </div>
-      </div>
+    <div className="jumbotron mt-3">
+      <section className="row">
+         {administration}
+         {version}
+      </section>
     </div>
   );
 };
+
+
+
+// Jumbotron.propTypes = {
+//   administration: PropTypes.element,
+//   version: PropTypes.element,
+// }

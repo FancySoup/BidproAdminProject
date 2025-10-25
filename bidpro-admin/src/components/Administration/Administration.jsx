@@ -5,7 +5,7 @@ import PropTypes from "prop-types";
 export const Administration = ({name}) => {
   return (
     <>
-        <div className="col-6 col-lg-8 ">
+        <div className="col-xs-6 col-lg-8 ">
           <h1 className="display-3">ADMINISTRATION</h1>
           <p className="lead">
             Hello {name}! A website dedicated to the administration of

@@ -1,48 +1,29 @@
 import React from "react";
 import PropTypes from "prop-types";
-// View component that Displays administration header and subtext
+import { Link } from "react-router-dom";
 
-export const Airline = () => {
+/**
+ * Interactive component that displays airline data
+ */
+
+export const Airline = ({name, path}) => {
   return (
     <>
-    <div className="container px-4">
-      <div className="row">
-        <div className="col-6 ">
-          <h2>American Airlines</h2>
-          <p>
-            View the monthly bit data, import history & download statistics.
-          </p>
-          <button class="btn btn-outline-dark ">View</button>
-        </div>
-        <div className="col-6">
-          <h2>Alaska Airlines</h2>
-          <p>
-            View the monthly bit data, import history & download statistics.
-          </p>
-          <button class="btn btn-outline-dark ">View</button>
-        </div>
-      </div>
-      <div className="row mt-3">
-        <div className="col-6 ">
-          <h2>JetSuite Airlines</h2>
-          <p>
-            View the monthly bit data, import history & download statistics.
-          </p>
-          <button class="btn btn-outline-dark ">View</button>
-        </div>
-        <div className="col-6">
-          <h2>UPS</h2>
-          <p>
-            View the monthly bit data, import history & download statistics.
-          </p>
-          <button class="btn btn-outline-dark ">View</button>
-        </div>
-      </div>
-      </div>
+          <div className="col-xs-12 col-sm-6 mt-3 ">
+            <h1>{name}</h1>
+            <p className="lead">
+              View the monthly bit data, import history &amp; download
+              statistics.
+            </p>
+            <Link to={path} className="btn btn-outline-dark">
+              View
+            </Link>
+          </div>
     </>
   );
 };
 
 Airline.propTypes = {
-  
+  name: PropTypes.string,
+  path: PropTypes.string,
 };

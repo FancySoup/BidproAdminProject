@@ -10,7 +10,7 @@ import PropTypes from "prop-types";
 export const Version = ({current}) => {
   return (
     <>
-        <div className="col-6 col-lg-4 text-center">
+        <div className="col-xs-6 col-lg-4 text-center">
           <h1 className="display-3">{current}</h1>
           <p className="text-muted">Version</p>
         </div>

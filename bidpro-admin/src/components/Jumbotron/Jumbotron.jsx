@@ -4,11 +4,9 @@ import PropTypes from "prop-types";
 
 export const Jumbotron = ({administration, version}) => {
   return (
-    <div className="jumbotron mt-3">
-      <section className="row">
+    <div className="row jumbotron mt-3">
          {administration}
          {version}
-      </section>
     </div>
   );
 };

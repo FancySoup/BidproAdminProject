@@ -1,36 +1,44 @@
-import React, { useState } from "react";
+import React from "react";
 import PropTypes from "prop-types";
+import { Link } from "react-router-dom";
 
-export const NavBarDropDown = ({ airline }) => {
-  const [isOpen, setIsOpen] = useState(false);
+export const NavBarDropDown = ({ 
+  airlineName,
+  bidTypesPath,
+  pilotsPath
+ }) => {
 
   return (
-    <li className="nav-item dropdown">
-      <a
-        className="nav-link dropdown-toggle text-white"
-        href="#"
-        role="button"
-        onClick={(e) => {
-          e.preventDefault();
-          setIsOpen(!isOpen);
-        }}
-        aria-expanded={isOpen}
-      >
-        {airline}
-      </a>
-      <ul className={`dropdown-menu ${isOpen ? "show" : ""}`}>
-        <li>
-          <a className="dropdown-item" href="#">
-            BidTypes
+        <li className="nav-item dropdown d-inline-block">
+          <a
+            className="navl-link dropdown-toggle text-white"
+            href="/"
+            id="navbarDropdown"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            {airlineName}
           </a>
+          <ul
+            className="dropdown-menu dropdown-menu-end"
+            aria-labelledby="navbarDropdown"
+          >
+            <li>
+              <Link className="dropdown-item" to={bidTypesPath}>
+                BidTypes
+              </Link>
+            </li>
+            <div className="dropdown-divider"></div>
+            <li>
+              <Link className="dropdown-item" to={pilotsPath}>
+                Pilots
+              </Link>
+            </li>
+          </ul>
         </li>
-        <div className="dropdown-divider"></div>
-        <li>
-          <a className="dropdown-item" href="#">
-            Pilots
-          </a>
-        </li>
-      </ul>
-    </li>
+
   );
 };
+
+// add proptypes

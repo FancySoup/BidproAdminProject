@@ -1,12 +1,10 @@
 import React from "react";
 import { Link } from "react-router-dom";
 
-// View Component that displays the Header section of the application
+// View Component that displays the BidPro logo
 
 export const Logo = () => {
   return <> 
-    <Link to="/">
-    <img src="/BidProLogo.png" alt="Application Logo"/>
-  </Link>
+    <img src="/BidProLogo.png" alt="BidPro Logo"/>
   </>
 };

@@ -14,9 +14,21 @@ export const NavBar = ({ dropDowns }) => {
             return <NavBarDropDown key={i} {...args} />;
           })}
         </ul>
-
       </div>
-
     </>
   );
+};
+
+NavBar.propTypes = {
+  dropDowns: PropTypes.arrayOf(
+    PropTypes.shape({
+      airlineName: PropTypes.string.isRequired,
+      bidTypesPath: PropTypes.string,
+      pilotsPath: PropTypes.string,
+    })
+  ),
+};
+
+NavBar.defaultProps = {
+  dropDowns: [],
 };

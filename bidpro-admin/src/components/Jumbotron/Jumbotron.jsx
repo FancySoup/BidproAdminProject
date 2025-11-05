@@ -13,7 +13,7 @@ export const Jumbotron = ({administration, version}) => {
 
 
 
-// Jumbotron.propTypes = {
-//   administration: PropTypes.element,
-//   version: PropTypes.element,
-// }
+Jumbotron.propTypes = {
+  administration: PropTypes.element,
+  version: PropTypes.element,
+}

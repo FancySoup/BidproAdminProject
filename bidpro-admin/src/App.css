@@ -16,3 +16,25 @@
 .bg-grey {
   background-color: #e5e7eb !important;
 }
+
+.btn-cloud {
+  background-color: #77a6d0;
+  color: white;
+}
+
+.btn-cloud:hover {
+  background-color: #5a8bba;
+  color: white;
+}
+
+.btn-dim {
+  background-color: #93b3d0;
+  color: white;
+}
+
+.btn-dim:hover {
+  background-color: #5a8cbace;
+  color: white;
+}
+
+

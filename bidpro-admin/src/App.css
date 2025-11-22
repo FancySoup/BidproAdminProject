@@ -16,6 +16,9 @@
 .bg-grey {
   background-color: #e5e7eb !important;
 }
+.bg-grey-secondary {
+  background-color: #f9f9f9 !important;
+}
 
 .btn-cloud {
   background-color: #77a6d0;
@@ -36,5 +39,9 @@
   background-color: #5a8cbace;
   color: white;
 }
+
+.border-grey {
+  border-color: #b7bbc4 !important;
+} 
 
 

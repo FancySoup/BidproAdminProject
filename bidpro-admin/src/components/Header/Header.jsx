@@ -23,22 +23,22 @@ export const Header = () => {
             [
               {
                 airlineName: "American Airlines",
-                bidTypesPath: "/american-airlines/bid-types",
+                bidTypesPath: "/american-airlines/bidtypes",
                 pilotsPath: "/american-airlines/pilots",
               },
                             {
                 airlineName: "Alaska Airlines",
-                bidTypesPath: "/alaska-airlines/bid-types",
+                bidTypesPath: "/alaska-airlines/bidtypes",
                 pilotsPath: "/alaska-airlines/pilots",
               },
                             {
                 airlineName: "Frontier Airlines",
-                bidTypesPath: "/frontier-airlines/bid-types",
+                bidTypesPath: "/frontier-airlines/bidtypes",
                 pilotsPath: "/frontier-airlines/pilots",
               },
                             {
                 airlineName: "UPS",
-                bidTypesPath: "/ups/bid-types",
+                bidTypesPath: "/ups/bidtypes",
                 pilotsPath: "/ups/pilots",
               },
             ]

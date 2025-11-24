@@ -1,12 +1,19 @@
 import React, { useState } from "react";
 
+import { useSelector, useDispatch } from "react-redux";
+import { selectCount, increment, decrement } from "../../redux/counterSlice";
+
 export const SimpleCounter = () => {
-    const [count, setCount] = useState(0);
+  const initialCount = useSelector(selectCount);
+  const dispatch = useDispatch();
+    const [count, setCount] = useState(initialCount);
 
 const Add = () => {
+    dispatch(increment());
     setCount(count + 1)
 }
 const Subtract = () => {
+  dispatch(decrement());
     setCount(count - 1)
 }
 

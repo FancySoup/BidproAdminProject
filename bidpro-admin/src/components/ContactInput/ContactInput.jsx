@@ -1,6 +1,7 @@
 import React, { useState } from "react";
+import PropTypes from "prop-types";
 
-export const ContactInput = ({addContact}) => {
+export const ContactInput = ({addContact, formName}) => {
   const [contactInfo, setContactInfo] = useState({
     name: "",
     email: "",
@@ -20,7 +21,7 @@ export const ContactInput = ({addContact}) => {
     <div className="form-group">
       <form onSubmit={handleSubmit}>
         <div>
-          <h3>Contact Form</h3>
+          <h3>{formName}</h3>
         </div>
         <div className="mt-1">
           <input
@@ -58,4 +59,9 @@ export const ContactInput = ({addContact}) => {
       </form>
     </div>
   );
+};
+
+ContactInput.propTypes = {
+  addContact: PropTypes.func.isRequired,
+  formName: PropTypes.string,
 };

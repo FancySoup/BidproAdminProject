@@ -26,6 +26,7 @@ export const HomePage = () => {
           path={"./pages/frontier-airlines/bidtypes"}
         />
         <Airline name={"UPS"} path={"./pages/ups/bidtypes"} />
+        <Airline name={"UPS Admin"} path={"ups/admin"} />
       </div>
     </div>
   );

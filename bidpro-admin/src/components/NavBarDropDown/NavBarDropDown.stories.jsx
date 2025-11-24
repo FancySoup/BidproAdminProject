@@ -24,9 +24,9 @@ const Template = (args) => (
   </Router>
 );
 
-export const Default = Template.bind({});
-Default.args = {
-  airlneName: "Airline Name",
+export const EditableDropdown = Template.bind({});
+EditableDropdown.args = {
   bidTypesPath: "/airline/bid-types",
   pilotsPath: "/airline/pilots",
+  airlineName: "Dropdown Name",
 };

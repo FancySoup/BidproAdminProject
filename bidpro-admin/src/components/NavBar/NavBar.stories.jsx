@@ -5,6 +5,9 @@ import { BrowserRouter as Router } from "react-router-dom";
 export default {
   title: "Components/NavBar",
   component: NavBar,
+  argTypes: {
+    dropDowns: { control: "object" },
+  },
 };
 
 const Template = (args) => (
@@ -19,10 +22,26 @@ const Template = (args) => (
 
 export const Default = Template.bind({});
 Default.args = {
-  dropDowns: [              {
-                airlineName: "American Airlines",
-                bidTypesPath: "/american-airlines/bid-types",
-                pilotsPath: "/american-airlines/pilots",
-              },
-            ],
+  dropDowns: [
+    {
+      airlineName: "American Airlines",
+      bidTypesPath: "/american-airlines/bid-types",
+      pilotsPath: "/american-airlines/pilots",
+    },
+    {
+      airlineName: "Alaska Airlines",
+      bidTypesPath: "/alaska-airlines/bid-types",
+      pilotsPath: "/alaska-airlines/pilots",
+    },
+    {
+      airlineName: "Frontier Airlines",
+      bidTypesPath: "/frontier-airlines/bid-types",
+      pilotsPath: "/frontier-airlines/pilots",
+    },
+        {
+      airlineName: "UPS",
+      bidTypesPath: "/ups/bid-types",
+      pilotsPath: "/ups/pilots",
+    },
+  ],
 };

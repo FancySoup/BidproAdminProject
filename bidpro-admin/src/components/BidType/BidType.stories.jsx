@@ -2,20 +2,21 @@ import React from "react";
 import { BidType } from "./BidType";
 
 export default {
-    title: "Components/BidType",
-    component: BidType
-}
+  title: "Components/BidType",
+  component: BidType,
+};
 
-const Template = (args) => <BidType {...args} />
+const Template = (args) => <BidType {...args} />;
 
 export const Default = Template.bind({});
 Default.args = {
-    id: 6,
-    airline: "AA",
+  bidType: {
+    id: 1,
+    seat: "CAPTAIN",
     fleet: "73G",
-    seat: "FO",
-    domicile: "LAX",
-    status: "0",
-    numBidPeriods: 1,
-    importedOn: "Nov 1 2017 12:00AM"
+    domicile: "SEA",
+    status: "CURRENT",
+    numOfBidPeriods: 3,
+    lastImported: new Date().toString(),
+  },
 };

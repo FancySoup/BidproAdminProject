@@ -1,10 +1,12 @@
 import { configureStore } from "@reduxjs/toolkit";
-import counterReducer from "./counterSlice";
+import currencyReducer from "./currencySlice";
 import bidTypeReducer from "./bidTypeSlice";
 
-export default configureStore({
-  reducer: { counter: counterReducer,
+export const store = configureStore({
+  reducer: {
+    currency: currencyReducer,
     bidTypes: bidTypeReducer,
   },
-    
 });
+
+export default store;

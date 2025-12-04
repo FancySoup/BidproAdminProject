@@ -1,13 +1,15 @@
 import React, { useState } from "react";
 import { useFormik } from "formik";
+import { useDispatch } from "react-redux";
+import { addConversion } from "../../redux/currencySlice";
+import { useNavigate } from "react-router-dom";
+
 
 export const CurrencyConverterAdvanced = () => {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
   const [conversion, setConversion] = useState(0.85);
-  const [calculation, setCalculation] = useState("");
   const [selection, setSelection] = useState("cash");
-  const [showReceipt, setShowReceipt] = useState(false);
-  const [submittedValues, setSubmittedValues] = useState(null);
-
 
   // Formik setup
   const formik = useFormik({
@@ -55,22 +57,43 @@ export const CurrencyConverterAdvanced = () => {
       // Apply 6% fee for wire transfers
       if (selection === "wire") converted *= 0.94;
 
-      setCalculation(
-        `$${usdValue} converted to ${symbol}${converted.toFixed(2)}`
-      );
-      setSubmittedValues(values);
-      setShowReceipt(true);
-      
+      // Get current date and time (mm/dd/yyyy, hh:mm:ss)
+      const now = new Date();
+      const month = String(now.getMonth() + 1).padStart(2, "0");
+      const day = String(now.getDate()).padStart(2, "0");
+      const year = now.getFullYear();
+      const hours = String(now.getHours()).padStart(2, "0");
+      const minutes = String(now.getMinutes()).padStart(2, "0");
+      const seconds = String(now.getSeconds()).padStart(2, "0");
+      const timestamp = `${month}/${day}/${year}, ${hours}:${minutes}:${seconds}`;
+
+      const conversionData = {
+        nameFirst: values.nameFirst,
+        nameLast: values.nameLast,
+        bank: values.bank,
+        routing: values.routing || "N/A",
+        amount: usdValue,
+        paymentMethod: selection,
+        convertedAmount: converted.toFixed(2),
+        symbol: symbol,
+        calculation: `${symbol}${converted.toFixed(
+          2
+        )}`,
+        timestamp: timestamp,
+      };
+
+      // Dispatch to Redux
+      dispatch(addConversion(conversionData));
+
+      // Navigate to receipt page
+      navigate("/currency-converter-receipt");
     },
   });
 
   const handleClear = () => {
     formik.resetForm();
     setConversion(0.85);
-    setCalculation("");
     setSelection("cash");
-    setShowReceipt(false);
-    setSubmittedValues(null);
   };
 
   return (
@@ -231,70 +254,6 @@ export const CurrencyConverterAdvanced = () => {
           </div>
         </div>
       </div>
-      {showReceipt && (
-      <div className="fluid-container">
-        <div className="row">
-          <div className="col-4">
-            <div className="border rounded border-dark p-3">
-              {/* Header */}
-              <div className="row">
-                <div className="col-12 text-center border-dark border-top border-bottom">
-                  <h3 className="fs-5 my-1">Receipt</h3>
-                </div>
-              </div>
-
-              {/* Text */}
-              <div className="row pt-2">
-                <div className="col-12 d-flex justify-content-end">
-                  <p className="my-1">
-                    {submittedValues?.nameFirst} {submittedValues?.nameLast}
-
-                  </p>
-                </div>
-              </div>
-
-              <div className="row">
-                <div className="col-12 d-flex justify-content-end">
-                  <p className="my-1">
-                    Transferring ${submittedValues?.amount} by {selection}
-                  </p>
-                </div>
-              </div>
-
-              {selection === "wire" && (
-                <div className="row">
-                  <div className="col-12 d-flex justify-content-end">
-                    <p className="my-1">(6% fee)</p>
-                  </div>
-                </div>
-              )}
-
-              <div className="row">
-                <div className="col-12 d-flex justify-content-end">
-                  <p className="my-1">From {submittedValues?.bank}</p>
-                </div>
-              </div>
-
-              {selection === "wire" && (
-                <div className="row">
-                  <div className="col-12 d-flex justify-content-end">
-                    <p className="my-1">Routing #{submittedValues?.routing}</p>
-                  </div>
-                </div>
-              )}
-
-              {/* Total */}
-
-              <div className="row mt-4">
-                <div className="col-12 d-flex justify-content-end">
-                  <p className="my-1">Total: {calculation}</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      )}
     </>
   );
 };

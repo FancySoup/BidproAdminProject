@@ -2,55 +2,36 @@ import React from "react";
 import PropTypes from "prop-types";
 import { BidType } from "../BidType/BidType";
 
+import { useSelector } from "react-redux";
+import { selectBidTypes } from "../../redux/bidTypeSlice";
+
 // View Component that displays the BidTypesList
 
-export const BidTypesList = ({ bidTypes }) => {
+export const BidTypesList = ({airline, bidTypes }) => {
+  const AllBidTypes = useSelector(selectBidTypes);
+  if(AllBidTypes && AllBidTypes.length > 0){
+    bidTypes = AllBidTypes.filter(bidType => bidType.airline === airline);
+  }
+
   return (
-    <div className="container-fluid">
-      <div className="row fw-bold">
-        <div className="col-1 text-left">ID</div>
-        <div className="col-3 text-left">Bid Types</div>
-        <div className="col-1 text-center">Status</div>
-        <div className="col-2 text-center"># Bid Periods</div>
-        <div className="col-3 text-center">Last Import</div>
-         <div className="col-2 justify-content-end d-flex">
-          <button 
-            className="btn btn-link p-0 me-3 text-dark" 
-            aria-label="Filter"
-            title="Filter"
-          >
-            <i className="bi bi-funnel-fill text-primary fs-5"></i>
-          </button>
-          <button 
-            className="btn btn-link p-0 me-3 text-dark" 
-            aria-label="Add new"
-            title="Add new"
-          >
-            <i className="bi bi-plus-lg text-primary fs-5"></i>
-          </button>
-          <button 
-            className="btn btn-link p-0 text-dark" 
-            aria-label="Refresh"
-            title="Refresh"
-          >
-            <i className="bi bi-arrow-repeat text-primary fs-5"></i>
-          </button>
+    <div className="table-responsive">
+      <section className="flex-table">
+        <div className="flex-row header">
+          <div className="flex-column ">ID</div>
+          <div className="flex-column ">Bid Types</div>
+          <div className="flex-column ">Status</div>
+          <div className="flex-column "># Bid Periods</div>
+          <div className="flex-column ">Last Import</div>
+          <div className="flex-column">&nbsp;</div>
         </div>
-      </div>
-      {bidTypes.map((bidType, index) => (
-        <div 
-          key={bidType.id} 
-        >
-          <BidType 
-            {...bidType} 
-            id={index + 1}
-          />
-        </div>
-      ))}
-    </div>
+      {bidTypes.map((bidType) => {
+        return <BidType key={bidType.id} bidType={bidType} />;
+      })}
+      </section>
+   </div>
   );
 };
 
 BidTypesList.propTypes = {
-  bidTypes: PropTypes.arrayOf(PropTypes.object).isRequired, 
+  bidTypes: PropTypes.arrayOf(PropTypes.object).isRequired,
 };

@@ -1,75 +1,51 @@
 import React from "react";
 import { BidTypesList } from "./BidTypesList";
+import { Provider } from "react-redux";
 
 export default {
   title: "Components/BidTypesList",
   component: BidTypesList,
 };
 
-const Template = (args) => <BidTypesList {...args} />;
+//Mock up store
+
+const store = {
+  getState: () => ({
+    bidTypes: { 
+      bidTypes: []
+    },
+  }),
+  subscribe: () => 0,
+};
+
+const Template = (args) => (
+  <Provider store={store}>
+    <BidTypesList {...args} />
+  </Provider>
+);
 
 export const Default = Template.bind({});
 Default.args = {
   bidTypes: [
     {
-      id: 6,
+      id: 1,
       airline: "AA",
+      seat: "CAPTAIN",
       fleet: "73G",
-      seat: "FO",
-      domicile: "LAX",
-      status: "0",
-      numBidPeriods: 1,
-      importedOn: "Nov 1 2017 12:00AM",
+      domicile: "SEA",
+      status: "CURRENT",
+      numOfBidPeriods: 3,
+      lastImported: new Date().toString(),
     },
     {
-      id: 7,
-      airline: "FT",
-      seat: "CA",
-      domicile: "DFW",
-      fleet: "737",
-      status: "Pending",
-      numBidPeriods: 2,
-      importedOn: "Nov 15 2024 3:45PM",
-    },
-        {
-      id: 7,
-      airline: "DW",
-      seat: "CA",
-      domicile: "DFW",
-      fleet: "763",
-      status: "Pending",
-      numBidPeriods: 2,
-      importedOn: "Nov 15 2024 3:45PM",
-    },
-            {
-      id: 7,
-      airline: "DW",
-      seat: "CA",
-      domicile: "DFW",
-      fleet: "763",
-      status: "Pending",
-      numBidPeriods: 2,
-      importedOn: "Nov 15 2024 3:45PM",
-    },
-            {
-      id: 7,
-      airline: "DW",
-      seat: "CA",
-      domicile: "DFW",
-      fleet: "763",
-      status: "Pending",
-      numBidPeriods: 2,
-      importedOn: "Nov 15 2024 3:45PM",
-    },
-            {
-      id: 7,
-      airline: "DW",
-      seat: "CA",
-      domicile: "DFW",
-      fleet: "763",
-      status: "Pending",
-      numBidPeriods: 2,
-      importedOn: "Nov 15 2024 3:45PM",
+      id: 2,
+      airline: "AA",
+      seat: "CAPTAIN",
+      fleet: "73G",
+      domicile: "GEG",
+      status: "CURRENT",
+      numOfBidPeriods: 2,
+      lastImported: new Date().toString(),
     },
   ],
 };

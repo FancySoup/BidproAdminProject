@@ -1,12 +1,11 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import HelloNameInputOutput from "../../../components/HelloNameInputOutput";
-
+import { BidTypesList } from "../../../components/BidTypesList/BidTypesList";
 export const AABidTypes = () => {
 return(
-    <div>
+    <div className="container">
       <h1>American Airlines - Bidtypes</h1>
-      <HelloNameInputOutput />
+      <BidTypesList airline="AA" bidTypes={[]} />
       <Link to="/">Home</Link>
     </div>
 )

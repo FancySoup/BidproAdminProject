@@ -5,7 +5,7 @@ export const AABidTypes = () => {
 return(
     <div className="container">
       <h1>American Airlines - Bidtypes</h1>
-      <BidTypesList bidTypes={[]} />
+      <BidTypesList airline="AA" bidTypes={[]} />
       <Link to="/">Home</Link>
     </div>
 )

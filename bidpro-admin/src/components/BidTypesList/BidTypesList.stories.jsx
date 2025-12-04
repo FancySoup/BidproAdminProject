@@ -1,12 +1,28 @@
 import React from "react";
 import { BidTypesList } from "./BidTypesList";
+import { Provider } from "react-redux";
 
 export default {
   title: "Components/BidTypesList",
   component: BidTypesList,
 };
 
-const Template = (args) => <BidTypesList {...args} />;
+//Mock up store
+
+const store = {
+  getState: () => ({
+    bidTypes: { 
+      bidTypes: []
+    },
+  }),
+  subscribe: () => 0,
+};
+
+const Template = (args) => (
+  <Provider store={store}>
+    <BidTypesList {...args} />
+  </Provider>
+);
 
 export const Default = Template.bind({});
 Default.args = {

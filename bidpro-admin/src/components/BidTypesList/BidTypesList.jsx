@@ -2,9 +2,17 @@ import React from "react";
 import PropTypes from "prop-types";
 import { BidType } from "../BidType/BidType";
 
+import { useSelector } from "react-redux";
+import { selectBidTypes } from "../../redux/bidTypeSlice";
+
 // View Component that displays the BidTypesList
 
-export const BidTypesList = ({ bidTypes }) => {
+export const BidTypesList = ({airline, bidTypes }) => {
+  const AllBidTypes = useSelector(selectBidTypes);
+  if(AllBidTypes && AllBidTypes.length > 0){
+    bidTypes = AllBidTypes.filter(bidType => bidType.airline === airline);
+  }
+
   return (
     <div className="table-responsive">
       <section className="flex-table">

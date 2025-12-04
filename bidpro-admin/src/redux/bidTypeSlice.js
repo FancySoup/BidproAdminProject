@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-initialState = {
+const initialState = {
   bidTypes: [
     {
       id: 1,
@@ -22,12 +22,22 @@ initialState = {
       numOfBidPeriods: 2,
       lastImported: new Date().toString(),
     },
+        {
+      id: 3,
+      airline: "AA",
+      seat: "First Officer",
+      fleet: "73G",
+      domicile: "GEG",
+      status: "CURRENT",
+      numOfBidPeriods: 2,
+      lastImported: new Date().toString(),
+    },
   ],
 };
 
 export const bidTypeSlice = createSlice({
   name: "bidTypes",
-  initialState
+  initialState,
 
 });
 

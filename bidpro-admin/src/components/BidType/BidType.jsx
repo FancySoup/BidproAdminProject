@@ -8,7 +8,7 @@ export const BidType = ({
 }) => (
   <div
     className={`flex-row align-items-center border-top border-grey ${
-      (id % 2) - 1 == 0 ? "bg-grey-secondary" : "bg-white"
+      (id % 2) - 1 === 0 ? "bg-grey-secondary" : "bg-white"
     }`}
   >
     <div className="flex-column ">{id}</div>
@@ -20,11 +20,6 @@ export const BidType = ({
     <div className="flex-column ">{lastImported}</div>
     <div className="flex-column">
       <button className="btn btn-primary btn-small btn-block">import</button>
-      <button className="btn btn-dim mt-1 w-100">Bid Periods »</button>
-      <button className="btn btn-dim mt-1 w-100">Import History »</button>
-      <button className="btn btn-danger mt-1 mb-1 w-100">
-        <span className="fw-bold">X</span> Delete
-      </button>
     </div>
   </div>
 );

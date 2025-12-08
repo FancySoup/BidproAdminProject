@@ -8,7 +8,6 @@ return(
     <div>
       <h1>Frontier Airlines - Bidtypes</h1>
       <HelloNameSelection/>
-      <CurrencyConverterAdvanced/>
       <Link to="/">Home</Link>
     </div>
 )

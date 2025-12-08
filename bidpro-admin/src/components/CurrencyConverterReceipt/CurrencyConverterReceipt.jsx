@@ -97,7 +97,7 @@ export const CurrencyConverterReceipt = () => {
         <div className="row mt-3">
           <div className="col-8 d-grid justify-content-end">
             <Link
-              to={"/frontier-airlines/bidtypes"}
+              to={"/jetblue-airlines/bidtypes"}
               className="fw-bold text-dark text-decoration-none"
             >
               Back
